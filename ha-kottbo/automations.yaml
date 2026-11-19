@@ -1569,3 +1569,39 @@
         continue_on_error: true
   mode: queued
   max: 5
+- id: '1795009394246'
+  alias: HA-Server Online Check
+  triggers:
+  - entity_id: binary_sensor.ha_server_online
+    to: 'off'
+    id: offline
+    trigger: state
+  - entity_id: binary_sensor.ha_server_online
+    to: 'on'
+    id: online
+    trigger: state
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: offline
+      sequence:
+      - data:
+          target: local
+          telegram: true
+          message: 'Varning! HA-Server har inte skickat heartbeat på över 10 minuter.
+
+            '
+        action: script.send_user_message
+    - conditions:
+      - condition: trigger
+        id: online
+      sequence:
+      - data:
+          target: local
+          telegram: true
+          message: 'HA-Server är online igen.
+
+            '
+        action: script.send_user_message
+  mode: single
