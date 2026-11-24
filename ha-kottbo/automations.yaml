@@ -502,124 +502,6 @@
     entity_id: b3ed81cbd678b0cbb5c55715b63f5539
     domain: switch
   mode: single
-- id: '1750769007053'
-  alias: Alarm ON
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - switch.mqtt_kottbo_alarm_state
-    to: 'on'
-  conditions: []
-  actions:
-  - action: script.send_user_message
-    data:
-      target: both
-      telegram: false
-      message: Larm på
-  - type: turn_on
-    device_id: ba02bab09e7cbb79a9ecbf432fa1c130
-    entity_id: 71cd9f685715a98c410872b317c8c3b2
-    domain: switch
-  - delay:
-      hours: 0
-      minutes: 1
-      seconds: 0
-      milliseconds: 0
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - switch.framsida_detections_person
-      - switch.framsida_detections_vehicle
-      - switch.framsida_detections_animal
-      - switch.framsida_detections_smoke
-      - switch.framsida_detections_co
-      - switch.baksida_detections_person
-      - switch.baksida_detections_vehicle
-      - switch.baksida_detections_animal
-      - switch.baksida_detections_smoke
-      - switch.baksida_detections_co
-      - switch.hall_detections_person
-      - switch.hall_detections_smoke
-      - switch.hall_detections_co
-  - action: switch.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - switch.framsida_detections_baby_cry
-      - switch.framsida_detections_motion
-      - switch.framsida_detections_speaking
-      - switch.baksida_detections_baby_cry
-      - switch.baksida_detections_motion
-      - switch.baksida_detections_speaking
-      - switch.hall_detections_vehicle
-      - switch.hall_detections_animal
-      - switch.hall_detections_baby_cry
-      - switch.hall_detections_motion
-      - switch.hall_detections_speaking
-  mode: single
-- id: '1750769125651'
-  alias: Alarm OFF
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - switch.mqtt_kottbo_alarm_state
-    to: 'off'
-  conditions: []
-  actions:
-  - action: script.send_user_message
-    data:
-      target: both
-      telegram: false
-      message: Larm av
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - switch.framsida_detections_smoke
-      - switch.framsida_detections_co
-      - switch.baksida_detections_smoke
-      - switch.baksida_detections_co
-      - switch.hall_detections_smoke
-      - switch.hall_detections_co
-  - action: switch.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - switch.framsida_detections_person
-      - switch.framsida_detections_vehicle
-      - switch.framsida_detections_animal
-      - switch.framsida_detections_baby_cry
-      - switch.framsida_detections_motion
-      - switch.framsida_detections_speaking
-      - switch.baksida_detections_person
-      - switch.baksida_detections_vehicle
-      - switch.baksida_detections_animal
-      - switch.baksida_detections_baby_cry
-      - switch.baksida_detections_motion
-      - switch.baksida_detections_speaking
-      - switch.hall_detections_person
-      - switch.hall_detections_vehicle
-      - switch.hall_detections_animal
-      - switch.hall_detections_baby_cry
-      - switch.hall_detections_motion
-      - switch.hall_detections_speaking
-  - delay:
-      hours: 0
-      minutes: 1
-      seconds: 0
-      milliseconds: 0
-  - type: turn_off
-    device_id: ba02bab09e7cbb79a9ecbf432fa1c130
-    entity_id: 71cd9f685715a98c410872b317c8c3b2
-    domain: switch
-  mode: single
 - id: '1759152112915'
   alias: Kottbo GitHub commits
   description: GitHub commits
@@ -668,7 +550,7 @@
   mode: single
 - id: '1775549502532'
   alias: Röklarm
-  description: Röklarm
+  description: Rökdetektorer och kameror. Kameror larmar för rök och kolmonoxid.
   triggers:
   - type: smoke
     device_id: b324cd1dd86add7dfa749fb96c154ba5
@@ -695,24 +577,45 @@
     entity_id: f0f30cd10f6696aad0457d8b9631573b
     domain: binary_sensor
     trigger: device
+  - trigger: state
+    entity_id:
+    - binary_sensor.framsida_smoke_alarm_detected
+    - binary_sensor.baksida_smoke_alarm_detected
+    - binary_sensor.hall_smoke_alarm_detected
+    from: 'off'
+    to: 'on'
+  - trigger: state
+    entity_id:
+    - binary_sensor.framsida_co_alarm_detected
+    - binary_sensor.baksida_co_alarm_detected
+    - binary_sensor.hall_co_alarm_detected
+    from: 'off'
+    to: 'on'
   conditions: []
   actions:
   - variables:
       detector_name: "{% set mapping = {\n  \"binary_sensor.kottzig_smoke_attic_inner\":
-        \"Vind – inre\",\n  \"binary_sensor.kottzig_smoke_attic_outer\": \"Vind –
-        yttre\",\n  \"binary_sensor.kottzig_smoke_basement_stairs\": \"Källartrappa\",\n
-        \ \"binary_sensor.kottzig_smoke_livingroom\": \"Vardagsrum\",\n  \"binary_sensor.kottzig_smoke_bedroom\":
-        \"Sovrum\"\n} %} {{ mapping.get(trigger.entity_id, \"Okänd rökdetektor\")
-        }}"
-  - data:
-      message: 'RÖKLARM KOTTBO: {{ detector_name }}'
-    action: telegram_bot.send_message
-  - data:
+        \"Rökdetektor: Vind – inre\",\n  \"binary_sensor.kottzig_smoke_attic_outer\":
+        \"Rökdetektor: Vind – yttre\",\n  \"binary_sensor.kottzig_smoke_basement_stairs\":
+        \"Rökdetektor: Källartrappa\",\n  \"binary_sensor.kottzig_smoke_livingroom\":
+        \"Rökdetektor: Vardagsrum\",\n  \"binary_sensor.kottzig_smoke_bedroom\": \"Rökdetektor:
+        Sovrum\",\n  \"binary_sensor.framsida_smoke_alarm_detected\": \"Kamera: Framsida\",\n
+        \ \"binary_sensor.baksida_smoke_alarm_detected\": \"Kamera: Baksida\",\n  \"binary_sensor.hall_smoke_alarm_detected\":
+        \"Kamera: Hall\",\n  \"binary_sensor.framsida_co_alarm_detected\": \"Kamera:
+        Framsida\",\n  \"binary_sensor.baksida_co_alarm_detected\": \"Kamera: Baksida\",\n
+        \ \"binary_sensor.hall_co_alarm_detected\": \"Kamera: Hall\"\n} %} {{ mapping.get(trigger.entity_id,
+        \"Okänd detektor\") }}"
+      kind: '{{ ''KOLMONOXIDLARM'' if ''_co_alarm_'' in trigger.entity_id else ''RÖKLARM''
+        }}'
+  - action: telegram_bot.send_message
+    data:
+      message: '{{ kind }} KOTTBO: {{ detector_name }}'
+  - action: script.send_user_message
+    data:
       target: both
-      message: 'RÖKLARM KOTTBO: {{ detector_name }}'
+      message: '{{ kind }} KOTTBO: {{ detector_name }}'
       telegram: true
-    action: script.send_user_message
-  mode: single
+  mode: parallel
 - id: '1781769288596'
   alias: Rökdetektorer offline
   description: Larmar om en rökdetektor varit offline i minst 30 minuter
@@ -1605,3 +1508,126 @@
             '
         action: script.send_user_message
   mode: single
+- id: '1795437317081'
+  alias: Camera Detections Always Enabled
+  description: Slår på alla kamerors rök- och kolmonoxiddetektering vid start och
+    varje timme.
+  triggers:
+  - trigger: homeassistant
+    event: start
+  - trigger: time_pattern
+    hours: /1
+  actions:
+  - action: switch.turn_on
+    continue_on_error: true
+    target:
+      entity_id:
+      - switch.framsida_detections_smoke
+      - switch.framsida_detections_co
+      - switch.baksida_detections_smoke
+      - switch.baksida_detections_co
+      - switch.hall_detections_smoke
+      - switch.hall_detections_co
+  mode: single
+- id: '1795438217028'
+  alias: Alarm ONOFF
+  description: Slår på och av larmet, inklusive person-, djur- och bilddetektering
+    samt inomhuskamera.
+  triggers:
+  - trigger: state
+    entity_id: switch.mqtt_kottbo_alarm_state
+    from: 'off'
+    to: 'on'
+    id: alarm_on
+  - trigger: state
+    entity_id: switch.mqtt_kottbo_alarm_state
+    from: 'on'
+    to: 'off'
+    id: alarm_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: alarm_on
+      sequence:
+      - action: script.send_user_message
+        continue_on_error: true
+        data:
+          target: both
+          telegram: true
+          message: '{% if is_state(''binary_sensor.lumi_lumi_sensor_magnet_aq2_opening'',
+            ''on'') %}\n  Larm PÅ - Ytterdörr öppen\n{% else %}\n  Larm PÅ\n{% endif
+            %}'
+      - action: switch.turn_on
+        continue_on_error: true
+        target:
+          entity_id: switch.plug_cam_indoor_switch
+      - delay:
+          seconds: 90
+      - action: switch.turn_on
+        continue_on_error: true
+        target:
+          entity_id:
+          - switch.framsida_detections_person
+          - switch.framsida_detections_animal
+          - switch.framsida_detections_vehicle
+          - switch.baksida_detections_person
+          - switch.baksida_detections_animal
+          - switch.baksida_detections_vehicle
+          - switch.hall_detections_person
+          - switch.hall_detections_animal
+          - switch.framsida_detections_smoke
+          - switch.framsida_detections_co
+          - switch.baksida_detections_smoke
+          - switch.baksida_detections_co
+          - switch.hall_detections_smoke
+          - switch.hall_detections_co
+      - action: select.select_option
+        continue_on_error: true
+        data:
+          option: detections
+        target:
+          entity_id:
+          - select.framsida_recording_mode
+          - select.baksida_recording_mode
+          - select.hall_recording_mode
+    - conditions:
+      - condition: trigger
+        id: alarm_off
+      sequence:
+      - action: switch.turn_off
+        continue_on_error: true
+        target:
+          entity_id:
+          - switch.framsida_detections_person
+          - switch.framsida_detections_animal
+          - switch.framsida_detections_vehicle
+          - switch.baksida_detections_person
+          - switch.baksida_detections_animal
+          - switch.baksida_detections_vehicle
+          - switch.hall_detections_person
+          - switch.hall_detections_animal
+          - switch.hall_detections_vehicle
+      - action: select.select_option
+        continue_on_error: true
+        data:
+          option: never
+        target:
+          entity_id:
+          - select.framsida_recording_mode
+          - select.baksida_recording_mode
+          - select.hall_recording_mode
+      - action: script.send_user_message
+        continue_on_error: true
+        data:
+          target: both
+          telegram: true
+          message: Larm AV
+      - delay:
+          seconds: 15
+      - action: switch.turn_off
+        continue_on_error: true
+        target:
+          entity_id: switch.plug_cam_indoor_switch
+  mode: restart
