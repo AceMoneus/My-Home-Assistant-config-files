@@ -13,6 +13,7 @@
           states('binary_sensor.openobserve_online'),
           states('binary_sensor.postgresql_online'),
           states('binary_sensor.remote_online'),
+          states('binary_sensor.tesla_online'),
           states('binary_sensor.vector_online')
         ] | select('eq', 'on') | list | count }}
 
@@ -30,6 +31,7 @@
           states('binary_sensor.openobserve_online'),
           states('binary_sensor.postgresql_online'),
           states('binary_sensor.remote_online'),
+          states('binary_sensor.tesla_online'),
           states('binary_sensor.vector_online')
         ] | select('eq', 'off') | list | count }}
 
@@ -133,6 +135,16 @@
 
       state: >
         {% set seen = as_datetime(states('sensor.remote_last_seen')) %}
+        {{ seen is not none and (now() - seen) < timedelta(minutes=5) }}
+
+    - name: Tesla Online
+      unique_id: tesla_online
+
+      availability: >
+        {{ has_value('sensor.tesla_last_seen') }}
+
+      state: >
+        {% set seen = as_datetime(states('sensor.tesla_last_seen')) %}
         {{ seen is not none and (now() - seen) < timedelta(minutes=5) }}
 
     - name: Vector Online

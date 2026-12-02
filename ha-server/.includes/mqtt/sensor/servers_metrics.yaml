@@ -208,6 +208,22 @@
   state_topic: "metrics/remote/disk_percent"
   unit_of_measurement: "%"
 
+# Tesla
+- name: Tesla System Load
+  unique_id: tesla_system_load
+  state_topic: "metrics/tesla/system_load"
+  unit_of_measurement: "%"
+
+- name: Tesla Memory
+  unique_id: tesla_memory
+  state_topic: "metrics/tesla/memory_percent"
+  unit_of_measurement: "%"
+
+- name: Tesla Disk
+  unique_id: tesla_disk
+  state_topic: "metrics/tesla/disk_percent"
+  unit_of_measurement: "%"
+
 # Vector
 - name: Vector System Load
   unique_id: vector_system_load

@@ -38,6 +38,10 @@
   unique_id: remote_last_seen
   state_topic: "metrics/remote/timestamp"
 
+- name: Tesla Last Seen
+  unique_id: tesla_last_seen
+  state_topic: "metrics/tesla/timestamp"
+
 - name: Vector Last Seen
   unique_id: vector_last_seen
   state_topic: "metrics/vector/timestamp"
