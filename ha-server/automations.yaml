@@ -836,12 +836,6 @@
     id: smoke
     trigger: device
     type: smoke
-  - device_id: 168b90f422d73f51b485c0f95b6b0420
-    domain: binary_sensor
-    entity_id: 9b69756594a9261b457d4ea345f33b91
-    id: smoke
-    trigger: device
-    type: smoke
   - device_id: 5d41e438a1dcd2d648e133fea1848af8
     domain: binary_sensor
     entity_id: 0869495be16500b7bb992448c47ede4c
@@ -852,7 +846,6 @@
     - binary_sensor.mt33_test_pagar
     - binary_sensor.mt34_test_pagar
     - binary_sensor.mt35_test_pagar
-    - binary_sensor.mt39_test_pagar
     - binary_sensor.mt48_test_pagar
     from: 'off'
     id: test
@@ -882,13 +875,11 @@
   conditions: []
   actions:
   - variables:
-      detector_name: "{% set by_device = {\n  \"7fe07ddc8393c1de1a097f765a6b5a25\":
-        \"3D‑printer\",\n  \"152e232011bbe9be8597b785f31d6ea4\": \"Serverskåp\",\n
-        \ \"4405a823e4dbdfe433dafadcef20bb02\": \"Källartrappa\",\n  \"168b90f422d73f51b485c0f95b6b0420\":
-        \"Garage\",\n  \"5d41e438a1dcd2d648e133fea1848af8\": \"Övre hall\"\n} %} {%
-        set by_entity = {\n  \"binary_sensor.mt33_test_pagar\": \"3D‑printer\",\n
-        \ \"binary_sensor.mt34_test_pagar\": \"Serverskåp\",\n  \"binary_sensor.mt35_test_pagar\":
-        \"Källartrappa\",\n  \"binary_sensor.mt39_test_pagar\": \"Garage\",\n  \"binary_sensor.mt48_test_pagar\":
+      detector_name: "{% set names = {\n  \"binary_sensor.mt33_rok\": \"3D‑printer\",\n
+        \ \"binary_sensor.mt33_test_pagar\": \"3D‑printer\",\n  \"binary_sensor.mt34_rok\":
+        \"Serverskåp\",\n  \"binary_sensor.mt34_test_pagar\": \"Serverskåp\",\n  \"binary_sensor.mt35_rok\":
+        \"Källartrappa\",\n  \"binary_sensor.mt35_test_pagar\": \"Källartrappa\",\n
+        \ \"binary_sensor.mt48_rok\": \"Övre hall\",\n  \"binary_sensor.mt48_test_pagar\":
         \"Övre hall\",\n  \"binary_sensor.security_hall_roklarm_detekterat\": \"Hall\",\n
         \ \"binary_sensor.security_hall_kolmonoxidlarm_detekterat\": \"Hall\",\n  \"binary_sensor.kok_smoke_alarm_detected\":
         \"Matplats\",\n  \"binary_sensor.kok_co_alarm_detected\": \"Matplats\",\n
@@ -900,8 +891,8 @@
         \ \"binary_sensor.koksdorr_kolmonoxidlarm_detekterat\": \"Köksdörr\",\n  \"binary_sensor.g4_instant_roklarm_detekterat\":
         \"Vind\",\n  \"binary_sensor.g4_instant_kolmonoxidlarm_detekterat\": \"Vind\",\n
         \ \"binary_sensor.oves_garage_roklarm_detekterat\": \"Oves garage\",\n  \"binary_sensor.oves_garage_kolmonoxidlarm_detekterat\":
-        \"Oves garage\"\n} %} {{ by_entity.get(trigger.entity_id, by_device.get(trigger.device_id,
-        \"Okänd rökdetektor\")) }}"
+        \"Oves garage\"\n} %}\n{{ names.get(trigger.entity_id, \"Okänd rökdetektor\")
+        }}"
       message: "{% if trigger.id == \"test\" %}\n  RÖKLARM TEST – {{ detector_name
         }}\n{% elif trigger.id == \"camera\" and ('kolmonoxid' in trigger.entity_id
         or '_co_' in trigger.entity_id) %}\n  Kolmonoxidlarm via kamera – {{ detector_name
@@ -2267,3 +2258,38 @@
       - switch.g4_instant_detektioner_kolmonoxidlarm
       - switch.oves_garage_detektioner_kolmonoxidlarm
   mode: single
+- id: '1796287680123'
+  alias: Röklarm garage
+  description: HEIMAN mt39 i garaget. Fristående hus, egen notifiering.
+  triggers:
+  - entity_id: binary_sensor.mt39_rok
+    id: smoke
+    to: 'on'
+    trigger: state
+  - entity_id: binary_sensor.mt39_test_pagar
+    from: 'off'
+    id: test
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - variables:
+      detector_name: Garage
+      message: "{% if trigger.id == \"test\" %}\n  RÖKLARM TEST – {{ detector_name
+        }}\n{% else %}\n  RÖKLARM – {{ detector_name }}\n{% endif %}"
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: smoke
+      sequence:
+      - action: button.press
+        continue_on_error: true
+        target:
+          entity_id: button.mt39_tillfallig_ljudavstangning
+  - action: script.send_user_message
+    data:
+      message: '{{ message }}'
+      target: local
+      telegram: true
+  max: 10
+  mode: queued
