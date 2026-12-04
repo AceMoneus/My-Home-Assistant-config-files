@@ -9,7 +9,6 @@ logger:
 # Includes
 automation: !include automations.yaml
 group: !include .includes/group.yaml
-homeassistant: !include .includes/homeassistant.yaml
 mqtt:
   switch: !include .includes/mqtt/switches.yaml
   sensor: !include .includes/mqtt/sensors.yaml
