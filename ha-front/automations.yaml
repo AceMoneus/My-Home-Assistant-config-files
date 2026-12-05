@@ -85,7 +85,7 @@
       sequence:
       - data:
           message: '{{ data.message }}'
-        action: notify.mobile_app_kjellmobil
+        action: notify.kjellmobil
     - conditions:
       - condition: template
         value_template: '{{ data.target == ''bettan'' }}'
@@ -99,7 +99,7 @@
       sequence:
       - data:
           message: '{{ data.message }}'
-        action: notify.mobile_app_kjellmobil
+        action: notify.kjellmobil
       - action: notify.mobile_app_sm_a236b
         data:
           message: '{{ data.message }}'
