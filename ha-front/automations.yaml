@@ -99,7 +99,7 @@
       sequence:
       - data:
           message: '{{ data.message }}'
-        action: notify.kjellmobil
+        action: notify.mobile_app_pixel_10_pro_xl
       - action: notify.mobile_app_sm_a236b
         data:
           message: '{{ data.message }}'
