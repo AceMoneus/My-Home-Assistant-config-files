@@ -2198,15 +2198,16 @@
             true],\n  ['HA Front', 'ha_front', true],\n  ['HA Server', 'ha_server',
             false],\n  ['HA Kottbo', 'ha_kottbo', false],\n  ['OpenObserve', 'openobserve',
             false],\n  ['PostgreSQL', 'postgresql', false],\n  ['Remote', 'remote',
-            false],\n  ['Vector', 'vector', false]\n] %} {% set ns = namespace(items=[])
-            %} {% for host in hosts %}\n  {% if not is_state('binary_sensor.' ~ host[1]
-            ~ '_healthy', 'on') %}\n    {% set ns.reason = 'okänd orsak' %}\n    {%
-            if not is_state('binary_sensor.' ~ host[1] ~ '_online', 'on') %}\n      {%
-            set ns.reason = 'offline' %}\n    {% elif states('sensor.' ~ host[1] ~
-            '_system_load') | float(0) >= 80 %}\n      {% set ns.reason = 'Load '
-            ~ states('sensor.' ~ host[1] ~ '_system_load') ~ '%' %}\n    {% elif states('sensor.'
-            ~ host[1] ~ '_memory') | float(0) >= 80 %}\n      {% set ns.reason = 'minne
-            ' ~ states('sensor.' ~ host[1] ~ '_memory') ~ '%' %}\n    {% elif states('sensor.'
+            false],\n  ['Tesla', 'tesla', false],\n  ['Vector', 'vector', false]\n]
+            %} {% set ns = namespace(items=[]) %} {% for host in hosts %}\n  {% if
+            not is_state('binary_sensor.' ~ host[1] ~ '_healthy', 'on') %}\n    {%
+            set ns.reason = 'okänd orsak' %}\n    {% if not is_state('binary_sensor.'
+            ~ host[1] ~ '_online', 'on') %}\n      {% set ns.reason = 'offline' %}\n
+            \   {% elif states('sensor.' ~ host[1] ~ '_system_load') | float(0) >=
+            80 %}\n      {% set ns.reason = 'Load ' ~ states('sensor.' ~ host[1] ~
+            '_system_load') ~ '%' %}\n    {% elif states('sensor.' ~ host[1] ~ '_memory_available')
+            | float(0) >= 80 %}\n      {% set ns.reason = 'minne ' ~ states('sensor.'
+            ~ host[1] ~ '_memory_available') ~ '%' %}\n    {% elif states('sensor.'
             ~ host[1] ~ '_disk') | float(0) >= 80 %}\n      {% set ns.reason = 'disk
             ' ~ states('sensor.' ~ host[1] ~ '_disk') ~ '%' %}\n    {% elif host[2]
             and states('sensor.' ~ host[1] ~ '_cpu_temp') | float(0) >= 80 %}\n      {%

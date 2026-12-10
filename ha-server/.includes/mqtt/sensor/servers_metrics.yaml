@@ -11,6 +11,12 @@
   unit_of_measurement: "%"
   state_class: measurement
 
+- name: "PMX-11 Memory Available"
+  unique_id: pmx11_memory_available
+  state_topic: "metrics/pmx-11/memory_available_percent"
+  unit_of_measurement: "%"
+  state_class: measurement
+
 - name: PMX-11 Disk
   unique_id: pmx11_disk
   state_topic: "metrics/pmx-11/disk_percent"
@@ -34,6 +40,12 @@
 - name: PMX-12 Memory
   unique_id: pmx12_memory
   state_topic: "metrics/pmx-12/memory_percent"
+  unit_of_measurement: "%"
+  state_class: measurement
+
+- name: "PMX-12 Memory Available"
+  unique_id: pmx12_memory_available
+  state_topic: "metrics/pmx-12/memory_available_percent"
   unit_of_measurement: "%"
   state_class: measurement
 
@@ -63,6 +75,12 @@
   unit_of_measurement: "%"
   state_class: measurement
 
+- name: "PMX-21 Memory Available"
+  unique_id: pmx21_memory_available
+  state_topic: "metrics/pmx-21/memory_available_percent"
+  unit_of_measurement: "%"
+  state_class: measurement
+
 - name: PMX-21 Disk
   unique_id: pmx21_disk
   state_topic: "metrics/pmx-21/disk_percent"
@@ -86,6 +104,12 @@
 - name: HA Core Memory
   unique_id: ha_core_memory
   state_topic: "metrics/ha-core/memory_percent"
+  unit_of_measurement: "%"
+  state_class: measurement
+
+- name: "HA Core Memory Available"
+  unique_id: ha_core_memory_available
+  state_topic: "metrics/ha-core/memory_available_percent"
   unit_of_measurement: "%"
   state_class: measurement
 
@@ -115,6 +139,12 @@
   unit_of_measurement: "%"
   state_class: measurement
 
+- name: "HA Front Memory Available"
+  unique_id: ha_front_memory_available
+  state_topic: "metrics/ha-front/memory_available_percent"
+  unit_of_measurement: "%"
+  state_class: measurement
+
 - name: HA Front Disk
   unique_id: ha_front_disk
   state_topic: "metrics/ha-front/disk_percent"
@@ -139,6 +169,11 @@
   state_topic: "metrics/ha-server/memory_percent"
   unit_of_measurement: "%"
 
+- name: "HA Server Memory Available"
+  unique_id: ha_server_memory_available
+  state_topic: "metrics/ha-server/memory_available_percent"
+  unit_of_measurement: "%"
+
 - name: HA Server Disk
   unique_id: ha_server_disk
   state_topic: "metrics/ha-server/disk_percent"
@@ -153,6 +188,11 @@
 - name: HA Kottbo Memory
   unique_id: ha_kottbo_memory
   state_topic: "metrics/ha-kottbo/memory_percent"
+  unit_of_measurement: "%"
+
+- name: "HA Kottbo Memory Available"
+  unique_id: ha_kottbo_memory_available
+  state_topic: "metrics/ha-kottbo/memory_available_percent"
   unit_of_measurement: "%"
 
 - name: HA Kottbo Disk
@@ -171,6 +211,11 @@
   state_topic: "metrics/openobserve/memory_percent"
   unit_of_measurement: "%"
 
+- name: "OpenObserve Memory Available"
+  unique_id: openobserve_memory_available
+  state_topic: "metrics/openobserve/memory_available_percent"
+  unit_of_measurement: "%"
+
 - name: OpenObserve Disk
   unique_id: openobserve_disk
   state_topic: "metrics/openobserve/disk_percent"
@@ -185,6 +230,11 @@
 - name: PostgreSQL Memory
   unique_id: postgresql_memory
   state_topic: "metrics/postgresql/memory_percent"
+  unit_of_measurement: "%"
+
+- name: "PostgreSQL Memory Available"
+  unique_id: postgresql_memory_available
+  state_topic: "metrics/postgresql/memory_available_percent"
   unit_of_measurement: "%"
 
 - name: PostgreSQL Disk
@@ -203,6 +253,11 @@
   state_topic: "metrics/remote/memory_percent"
   unit_of_measurement: "%"
 
+- name: "Remote Memory Available"
+  unique_id: remote_memory_available
+  state_topic: "metrics/remote/memory_available_percent"
+  unit_of_measurement: "%"
+
 - name: Remote Disk
   unique_id: remote_disk
   state_topic: "metrics/remote/disk_percent"
@@ -219,6 +274,11 @@
   state_topic: "metrics/tesla/memory_percent"
   unit_of_measurement: "%"
 
+- name: "Tesla Memory Available"
+  unique_id: tesla_memory_available
+  state_topic: "metrics/tesla/memory_available_percent"
+  unit_of_measurement: "%"
+
 - name: Tesla Disk
   unique_id: tesla_disk
   state_topic: "metrics/tesla/disk_percent"
@@ -233,6 +293,11 @@
 - name: Vector Memory
   unique_id: vector_memory
   state_topic: "metrics/vector/memory_percent"
+  unit_of_measurement: "%"
+
+- name: "Vector Memory Available"
+  unique_id: vector_memory_available
+  state_topic: "metrics/vector/memory_available_percent"
   unit_of_measurement: "%"
 
 - name: Vector Disk

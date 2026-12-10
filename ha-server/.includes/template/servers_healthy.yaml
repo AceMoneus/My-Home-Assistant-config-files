@@ -10,7 +10,7 @@
         {{
           is_state('binary_sensor.pmx_11_online', 'on')
           and states('sensor.pmx_11_system_load')|float(0) < 80
-          and states('sensor.pmx_11_memory')|float(0) < 80
+          and states('sensor.pmx_11_memory_available')|float(0) < 80
           and states('sensor.pmx_11_disk')|float(0) < 80
           and states('sensor.pmx_11_cpu_temp')|float(0) < 80
         }}
@@ -25,7 +25,7 @@
         {{
           is_state('binary_sensor.pmx_12_online', 'on')
           and states('sensor.pmx_12_system_load')|float(0) < 80
-          and states('sensor.pmx_12_memory')|float(0) < 80
+          and states('sensor.pmx_12_memory_available')|float(0) < 80
           and states('sensor.pmx_12_disk')|float(0) < 80
           and states('sensor.pmx_12_cpu_temp')|float(0) < 80
         }}
@@ -40,7 +40,7 @@
         {{
           is_state('binary_sensor.pmx_21_online', 'on')
           and states('sensor.pmx_21_system_load')|float(0) < 80
-          and states('sensor.pmx_21_memory')|float(0) < 80
+          and states('sensor.pmx_21_memory_available')|float(0) < 80
           and states('sensor.pmx_21_disk')|float(0) < 80
           and states('sensor.pmx_21_cpu_temp')|float(0) < 80
         }}
@@ -55,7 +55,7 @@
         {{
           is_state('binary_sensor.ha_core_online', 'on')
           and states('sensor.ha_core_system_load')|float(0) < 80
-          and states('sensor.ha_core_memory')|float(0) < 80
+          and states('sensor.ha_core_memory_available')|float(0) < 80
           and states('sensor.ha_core_disk')|float(0) < 80
           and states('sensor.ha_core_cpu_temp')|float(0) < 80
         }}
@@ -70,7 +70,7 @@
         {{
           is_state('binary_sensor.ha_front_online', 'on')
           and states('sensor.ha_front_system_load')|float(0) < 80
-          and states('sensor.ha_front_memory')|float(0) < 80
+          and states('sensor.ha_front_memory_available')|float(0) < 80
           and states('sensor.ha_front_disk')|float(0) < 80
           and states('sensor.ha_front_cpu_temp')|float(0) < 80
         }}
@@ -85,7 +85,7 @@
         {{
           is_state('binary_sensor.ha_server_online', 'on')
           and states('sensor.ha_server_system_load')|float(0) < 80
-          and states('sensor.ha_server_memory')|float(0) < 80
+          and states('sensor.ha_server_memory_available')|float(0) < 80
           and states('sensor.ha_server_disk')|float(0) < 80
         }}
 
@@ -95,7 +95,7 @@
         {{
           is_state('binary_sensor.ha_kottbo_online', 'on')
           and states('sensor.ha_kottbo_system_load')|float(0) < 80
-          and states('sensor.ha_kottbo_memory')|float(0) < 80
+          and states('sensor.ha_kottbo_memory_available')|float(0) < 80
           and states('sensor.ha_kottbo_disk')|float(0) < 80
         }}
 
@@ -109,7 +109,7 @@
         {{
           is_state('binary_sensor.openobserve_online', 'on')
           and states('sensor.openobserve_system_load')|float(0) < 80
-          and states('sensor.openobserve_memory')|float(0) < 80
+          and states('sensor.openobserve_memory_available')|float(0) < 80
           and states('sensor.openobserve_disk')|float(0) < 80
         }}
 
@@ -119,7 +119,7 @@
         {{
           is_state('binary_sensor.postgresql_online', 'on')
           and states('sensor.postgresql_system_load')|float(0) < 80
-          and states('sensor.postgresql_memory')|float(0) < 80
+          and states('sensor.postgresql_memory_available')|float(0) < 80
           and states('sensor.postgresql_disk')|float(0) < 80
         }}
 
@@ -129,7 +129,7 @@
         {{
           is_state('binary_sensor.remote_online', 'on')
           and states('sensor.remote_system_load')|float(0) < 80
-          and states('sensor.remote_memory')|float(0) < 80
+          and states('sensor.remote_memory_available')|float(0) < 80
           and states('sensor.remote_disk')|float(0) < 80
         }}
 
@@ -139,7 +139,7 @@
         {{
           is_state('binary_sensor.tesla_online', 'on')
           and states('sensor.tesla_system_load')|float(0) < 80
-          and states('sensor.tesla_memory')|float(0) < 80
+          and states('sensor.tesla_memory_available')|float(0) < 80
           and states('sensor.tesla_disk')|float(0) < 80
         }}
 
@@ -149,7 +149,7 @@
         {{
           is_state('binary_sensor.vector_online', 'on')
           and states('sensor.vector_system_load')|float(0) < 80
-          and states('sensor.vector_memory')|float(0) < 80
+          and states('sensor.vector_memory_available')|float(0) < 80
           and states('sensor.vector_disk')|float(0) < 80
         }}
 
@@ -189,45 +189,45 @@
         {{
           [
             states('sensor.pmx_11_system_load') | float(0) < 80
-            and states('sensor.pmx_11_memory') | float(0) < 80
+            and states('sensor.pmx_11_memory_available') | float(0) < 80
             and states('sensor.pmx_11_disk') | float(0) < 80
             and states('sensor.pmx_11_cpu_temp') | float(0) < 80,
             states('sensor.pmx_12_system_load') | float(0) < 80
-            and states('sensor.pmx_12_memory') | float(0) < 80
+            and states('sensor.pmx_12_memory_available') | float(0) < 80
             and states('sensor.pmx_12_disk') | float(0) < 80
             and states('sensor.pmx_12_cpu_temp') | float(0) < 80,
             states('sensor.pmx_21_system_load') | float(0) < 80
-            and states('sensor.pmx_21_memory') | float(0) < 80
+            and states('sensor.pmx_21_memory_available') | float(0) < 80
             and states('sensor.pmx_21_disk') | float(0) < 80
             and states('sensor.pmx_21_cpu_temp') | float(0) < 80,
             states('sensor.ha_core_system_load') | float(0) < 80
-            and states('sensor.ha_core_memory') | float(0) < 80
+            and states('sensor.ha_core_memory_available') | float(0) < 80
             and states('sensor.ha_core_disk') | float(0) < 80
             and states('sensor.ha_core_cpu_temp') | float(0) < 80,
             states('sensor.ha_front_system_load') | float(0) < 80
-            and states('sensor.ha_front_memory') | float(0) < 80
+            and states('sensor.ha_front_memory_available') | float(0) < 80
             and states('sensor.ha_front_disk') | float(0) < 80
             and states('sensor.ha_front_cpu_temp') | float(0) < 80,
             states('sensor.ha_server_system_load') | float(0) < 80
-            and states('sensor.ha_server_memory') | float(0) < 80
+            and states('sensor.ha_server_memory_available') | float(0) < 80
             and states('sensor.ha_server_disk') | float(0) < 80,
             states('sensor.ha_kottbo_system_load') | float(0) < 80
-            and states('sensor.ha_kottbo_memory') | float(0) < 80
+            and states('sensor.ha_kottbo_memory_available') | float(0) < 80
             and states('sensor.ha_kottbo_disk') | float(0) < 80,
             states('sensor.openobserve_system_load') | float(0) < 80
-            and states('sensor.openobserve_memory') | float(0) < 80
+            and states('sensor.openobserve_memory_available') | float(0) < 80
             and states('sensor.openobserve_disk') | float(0) < 80,
             states('sensor.postgresql_system_load') | float(0) < 80
-            and states('sensor.postgresql_memory') | float(0) < 80
+            and states('sensor.postgresql_memory_available') | float(0) < 80
             and states('sensor.postgresql_disk') | float(0) < 80,
             states('sensor.remote_system_load') | float(0) < 80
-            and states('sensor.remote_memory') | float(0) < 80
+            and states('sensor.remote_memory_available') | float(0) < 80
             and states('sensor.remote_disk') | float(0) < 80,
             states('sensor.tesla_system_load') | float(0) < 80
-            and states('sensor.tesla_memory') | float(0) < 80
+            and states('sensor.tesla_memory_available') | float(0) < 80
             and states('sensor.tesla_disk') | float(0) < 80,
             states('sensor.vector_system_load') | float(0) < 80
-            and states('sensor.vector_memory') | float(0) < 80
+            and states('sensor.vector_memory_available') | float(0) < 80
             and states('sensor.vector_disk') | float(0) < 80
           ] | select('eq', true) | list | count
         }}
