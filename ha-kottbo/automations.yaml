@@ -148,7 +148,7 @@
     target:
       entity_id: switch.plug_bathroom_heat
     data: {}
-  mode: single
+  mode: restart
 - id: '1697571704298'
   alias: MoodOnSunset
   description: ''
@@ -291,7 +291,7 @@
     target:
       entity_id: switch.plug_bathroom_heat
     data: {}
-  mode: single
+  mode: restart
 - id: '1711699263720'
   alias: Fläkt badrum 55%
   description: ''
@@ -513,40 +513,82 @@
     data: {}
   mode: single
 - id: '1764667796585'
-  alias: Jul - tänd kväll
+  alias: Jul - kväll
   description: ''
   triggers:
-  - entity_id: sun.sun
-    value_template: '{{ state_attr(''sun.sun'', ''elevation'') }} '
+  - attribute: elevation
     below: 2.5
+    entity_id: sun.sun
+    id: sol_ner
     trigger: numeric_state
+  - at: '23:00:00'
+    id: klockan_23
+    trigger: time
   conditions: []
   actions:
-  - data: {}
-    action: homeassistant.turn_on
-    target:
-      entity_id:
-      - switch.plug_jul_2
-      - switch.plug_jul_3
-      - switch.plug_jul_5
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: sol_ner
+      - before: '23:00:00'
+        condition: time
+      sequence:
+      - action: homeassistant.turn_on
+        target:
+          entity_id:
+          - switch.plug_jul_2
+          - switch.plug_jul_3
+          - switch.plug_jul_5
+    - conditions:
+      - condition: trigger
+        id: klockan_23
+      sequence:
+      - action: homeassistant.turn_off
+        target:
+          entity_id:
+          - switch.plug_jul_2
+          - switch.plug_jul_3
+          - switch.plug_jul_5
   mode: single
 - id: '1764667867112'
-  alias: Jul - av morgon
+  alias: Jul - morgon
   description: ''
   triggers:
-  - entity_id: sun.sun
-    value_template: '{{ state_attr(''sun.sun'', ''elevation'') }} '
-    above: 2.5
+  - at: 07:00:00
+    id: klockan_07
+    trigger: time
+  - above: 2.5
+    attribute: elevation
+    entity_id: sun.sun
+    id: sol_upp
     trigger: numeric_state
   conditions: []
   actions:
-  - data: {}
-    target:
-      entity_id:
-      - switch.plug_jul_2
-      - switch.plug_jul_3
-      - switch.plug_jul_5
-    action: homeassistant.turn_off
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: klockan_07
+      - attribute: elevation
+        below: 2.5
+        condition: numeric_state
+        entity_id: sun.sun
+      sequence:
+      - action: homeassistant.turn_on
+        target:
+          entity_id:
+          - switch.plug_jul_2
+          - switch.plug_jul_3
+          - switch.plug_jul_5
+    - conditions:
+      - condition: trigger
+        id: sol_upp
+      sequence:
+      - action: homeassistant.turn_off
+        target:
+          entity_id:
+          - switch.plug_jul_2
+          - switch.plug_jul_3
+          - switch.plug_jul_5
   mode: single
 - id: '1775549502532'
   alias: Röklarm
@@ -737,17 +779,20 @@
   description: Publicerar kottbo-temperaturer till MQTT (retain, qos 2). State-change,
     bootstrap vid start och var 5:e minut.
   triggers:
-  - trigger: state
-    entity_id:
+  - entity_id:
     - sensor.temp_kitchen_temperature
     - sensor.temp_bedroom_temperatur
     - sensor.temp_outside_temperatur
     - sensor.temp_fridge_temperature
     - sensor.temp_freezer_temperature
-  - trigger: homeassistant
-    event: start
-  - trigger: time_pattern
-    minutes: /5
+    - sensor.kottzig_z8_temperatur
+    - sensor.kottzig_z8_luftfuktighet
+    - input_text.basement_fan_wh
+    trigger: state
+  - event: start
+    trigger: homeassistant
+  - minutes: /5
+    trigger: time_pattern
   actions:
   - repeat:
       for_each:
@@ -761,6 +806,12 @@
         topic: kottbo/temp/fridge
       - entity: sensor.temp_freezer_temperature
         topic: kottbo/temp/freezer
+      - entity: sensor.kottzig_z8_temperatur
+        topic: kottbo/temp/wet_side_ground
+      - entity: sensor.kottzig_z8_luftfuktighet
+        topic: kottbo/humidity/wet_side_ground
+      - entity: input_text.basement_fan_wh
+        topic: kottbo/energy/basement_fan
       sequence:
       - if:
         - condition: template
@@ -768,12 +819,12 @@
             ''none'', ''''] }}'
         then:
         - action: mqtt.publish
-          data:
-            topic: '{{ repeat.item.topic }}'
-            payload: '{{ states(repeat.item.entity) }}'
-            retain: true
-            qos: 2
           continue_on_error: true
+          data:
+            payload: '{{ states(repeat.item.entity) }}'
+            qos: 2
+            retain: true
+            topic: '{{ repeat.item.topic }}'
   mode: queued
 - id: '1787915000002'
   alias: mqtt_kottbo_bathroom_heater
@@ -998,25 +1049,18 @@
     via shell_command.pg_telemetry_write. Tid är föregående timmes UTC-start. Väntar
     tills timstatistiken är kompilerad. Effekt är redan i W.
   triggers:
-  - trigger: time_pattern
-    minutes: '1'
+  - minutes: '1'
+    trigger: time_pattern
   actions:
   - repeat:
       sequence:
       - action: recorder.get_statistics
         data:
-          start_time: '{{ ((ts | int) - 3600) | timestamp_custom(''%Y-%m-%dT%H:%M:%S+00:00'',
-            false) }}'
           end_time: '{{ ((ts | int) + 3600) | timestamp_custom(''%Y-%m-%dT%H:%M:%S+00:00'',
             false) }}'
           period: hour
-          types:
-          - mean
-          - min
-          - max
-          - state
-          units:
-            energy: kWh
+          start_time: '{{ ((ts | int) - 3600) | timestamp_custom(''%Y-%m-%dT%H:%M:%S+00:00'',
+            false) }}'
           statistic_ids:
           - sensor.temp_kitchen_temperature
           - sensor.temp_kitchen_humidity
@@ -1033,6 +1077,14 @@
           - sensor.frient_energy_effekt_fas_c
           - sensor.frient_energy_total_effekt
           - sensor.frient_energy_summering_av_leverans
+          - sensor.basement_fan_summation_delivered
+          types:
+          - mean
+          - min
+          - max
+          - state
+          units:
+            energy: kWh
         response_variable: recorder_stats
       - if:
         - condition: template
@@ -1121,8 +1173,37 @@
         = ns.rows + [{\n      \"metric\": \"energy_imported\",\n      \"value\": rhu(energy.cur
         - energy.prev, 3) | float,\n      \"unit\": \"kWh\",\n      \"device_class\":
         \"energy\",\n      \"state_class\": \"measurement\"\n    }] %}\n  {% endif
-        %}\n{% endif %}\n\n{{ {\n  \"site\": \"ha-kottbo\",\n  \"time\": target,\n
-        \ \"rows\": ns.rows\n} | to_json }}\n"
+        %}\n{% endif %}\n\n{% set fan = namespace(cur=none, prev=none) %}\n\n{% if
+        \"sensor.basement_fan_summation_delivered\" in stats %}\n  {% for row in stats[\"sensor.basement_fan_summation_delivered\"]
+        %}\n    {% if (as_timestamp(row.start) | int) == target\n          and row.state
+        is number %}\n      {% set fan.cur = row.state %}\n    {% elif (as_timestamp(row.start)
+        | int) == previous\n            and row.state is number %}\n      {% set fan.prev
+        = row.state %}\n    {% endif %}\n  {% endfor %}\n{% endif %}\n\n{% if fan.cur
+        is not none and fan.prev is not none and fan.cur >= fan.prev %}\n  {% set
+        ns.rows = ns.rows + [{\n    \"metric\": \"basement_fan_wh\",\n    \"value\":
+        rhu((fan.cur - fan.prev) * 1000, 0) | float,\n    \"unit\": \"Wh\",\n    \"device_class\":
+        \"energy\",\n    \"state_class\": \"measurement\"\n  }] %}\n{% endif %}\n\n{{
+        {\n  \"site\": \"ha-kottbo\",\n  \"time\": target,\n  \"rows\": ns.rows\n}
+        | to_json }}\n"
+  - variables:
+      basement_fan_wh: '{% set data = payload if payload is mapping else (payload
+        | from_json) %}
+
+        {% set fan_rows = data.rows | selectattr(''metric'', ''eq'', ''basement_fan_wh'')
+        | list %}
+
+        {{ (fan_rows[0].value | int) if fan_rows else '''' }}'
+  - if:
+    - condition: template
+      value_template: '{{ basement_fan_wh not in [''unknown'', ''unavailable'', ''none'',
+        ''''] }}'
+    then:
+    - action: input_text.set_value
+      continue_on_error: true
+      data:
+        value: '{{ basement_fan_wh }}'
+      target:
+        entity_id: input_text.basement_fan_wh
   - if:
     - condition: template
       value_template: '{{ payload.rows | count > 0 }}'
@@ -1137,15 +1218,15 @@
       then:
       - action: script.send_user_message
         data:
-          target: kjell
-          telegram: true
           message: 'Postgres telemetry export misslyckades (rc={{ pg_response[''returncode'']
             | default(''?'') }}): {{ pg_response[''stderr''] | default(pg_response[''stdout'']
             | default('''')) | truncate(200) }}'
+          target: kjell
+          telegram: true
+  mode: single
   variables:
     ts: '{{ as_timestamp(now().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1))
       | int }}'
-  mode: single
 - id: '1791201888062'
   alias: mqtt_kottbo_shower_fan state publish
   description: Speglar switch.plug_shower_fan_brytare till switch.mqtt_kottbo_shower_fan
