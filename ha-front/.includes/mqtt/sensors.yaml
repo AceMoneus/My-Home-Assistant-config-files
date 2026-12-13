@@ -108,11 +108,27 @@
   device_class: temperature
   state_class: measurement
   value_template: "{{ value }}"
-
-
-
-
-
-
-
-
+- name: "Temp våtsida mark"
+  unique_id: kottbo_mqtt_temp_wet_side_ground
+  default_entity_id: sensor.mqtt_kottbo_temp_wet_side_ground
+  state_topic: "kottbo/temp/wet_side_ground"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet våtsida mark"
+  unique_id: kottbo_mqtt_humidity_wet_side_ground
+  default_entity_id: sensor.mqtt_kottbo_humidity_wet_side_ground
+  state_topic: "kottbo/humidity/wet_side_ground"
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Energi Avfuktare"
+  unique_id: kottbo_mqtt_energy_basement_fan
+  default_entity_id: sensor.kottbo_mqtt_energy_basement_fan
+  state_topic: "kottbo/energy/basement_fan"
+  unit_of_measurement: "Wh"
+  device_class: energy
+  state_class: measurement
+  value_template: "{{ value }}"
