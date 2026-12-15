@@ -1,0 +1,30 @@
+- name: "Cloudflared HA-Server"
+  unique_id: kottbo_server_cloudflare
+  default_entity_id: switch.mqtt_server_cloudflare
+  command_topic: "cloudflare/switch/server"
+  state_topic: "cloudflare/switch/server"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: false
+  qos: 2
+  retain: true
+- name: "Cloudflared HA-Kottbo"
+  unique_id: kottbo_mqtt_cloudflare
+  default_entity_id: switch.mqtt_kottbo_cloudflare
+  command_topic: "cloudflare/switch/kottbo"
+  state_topic: "cloudflare/switch/kottbo"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: false
+  qos: 2
+  retain: true
+- name: "Cloudflared HA-Core"
+  unique_id: core_mqtt_cloudflare
+  default_entity_id: switch.mqtt_core_cloudflare
+  command_topic: "cloudflare/switch/core"
+  state_topic: "cloudflare/switch/core"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: false
+  qos: 2
+  retain: true

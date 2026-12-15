@@ -2294,3 +2294,27 @@
       telegram: true
   max: 10
   mode: queued
+- id: '1797253617114'
+  alias: Control Cloudflare Tunnel
+  description: ''
+  triggers:
+  - trigger: mqtt
+    options:
+      topic: cloudflare/switch/server
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.payload == ''ON'' }}'
+      sequence:
+      - data:
+          addon: 9074a9fa_cloudflared
+        action: hassio.addon_start
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.payload == ''OFF'' }}'
+      sequence:
+      - data:
+          addon: 9074a9fa_cloudflared
+        action: hassio.addon_stop
+  mode: single
