@@ -1,0 +1,134 @@
+# home — climate (Matter bridge; publish automations feed these topics)
+- name: "Temperatur inne"
+  unique_id: mqtt_temperatur_inne
+  default_entity_id: sensor.mqtt_home_temp_inhouse
+  state_topic: home/temp/inhouse
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet inne"
+  unique_id: mqtt_luftfuktighet_inne
+  default_entity_id: sensor.mqtt_home_humid_inhouse
+  state_topic: home/humid/inhouse
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Temperatur ute"
+  unique_id: mqtt_temperatur_ute
+  default_entity_id: sensor.mqtt_home_temp_outside
+  state_topic: home/temp/outside
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet ute"
+  unique_id: mqtt_luftfuktighet_ute
+  default_entity_id: sensor.mqtt_home_humid_outside
+  state_topic: home/humid/outside
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Temperatur källare"
+  unique_id: mqtt_temperatur_kallare
+  default_entity_id: sensor.mqtt_home_temp_basement
+  state_topic: home/temp/basement
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet källare"
+  unique_id: mqtt_luftfuktighet_kallare
+  default_entity_id: sensor.mqtt_home_humid_basement
+  state_topic: home/humid/basement
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Temperatur sovrum"
+  unique_id: mqtt_temperatur_sovrum
+  default_entity_id: sensor.mqtt_home_temp_bedroom
+  state_topic: home/temp/bedroom
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet sovrum"
+  unique_id: mqtt_luftfuktighet_sovrum
+  default_entity_id: sensor.mqtt_home_humid_bedroom
+  state_topic: home/humid/bedroom
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+
+# kottbo
+- name: "Temp inne (kök)"
+  unique_id: kottbo_mqtt_temp_kitchen
+  default_entity_id: sensor.mqtt_kottbo_temp_kitchen
+  state_topic: "kottbo/temp/kitchen"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+  icon: mdi:home-thermometer
+- name: "Temp inne (sovrum)"
+  unique_id: kottbo_mqtt_temp_bedroom
+  default_entity_id: sensor.mqtt_kottbo_temp_bedroom
+  state_topic: "kottbo/temp/bedroom"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+  icon: mdi:home-thermometer
+- name: "Temp ute"
+  unique_id: kottbo_mqtt_temp_outside
+  default_entity_id: sensor.mqtt_kottbo_temp_outside
+  state_topic: "kottbo/temp/outside"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+  icon: mdi:sun-thermometer
+- name: "Temp kyl"
+  unique_id: kottbo_mqtt_temp_fridge
+  default_entity_id: sensor.mqtt_kottbo_temp_fridge
+  state_topic: "kottbo/temp/fridge"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Temp frys"
+  unique_id: kottbo_mqtt_temp_freezer
+  default_entity_id: sensor.mqtt_kottbo_temp_freezer
+  state_topic: "kottbo/temp/freezer"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Temp våtsida mark"
+  unique_id: kottbo_mqtt_temp_wet_side_ground
+  default_entity_id: sensor.mqtt_kottbo_temp_wet_side_ground
+  state_topic: "kottbo/temp/wet_side_ground"
+  unit_of_measurement: "°C"
+  device_class: temperature
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Luftfuktighet våtsida mark"
+  unique_id: kottbo_mqtt_humidity_wet_side_ground
+  default_entity_id: sensor.mqtt_kottbo_humidity_wet_side_ground
+  state_topic: "kottbo/humidity/wet_side_ground"
+  unit_of_measurement: "%"
+  device_class: humidity
+  state_class: measurement
+  value_template: "{{ value }}"
+- name: "Energi Avfuktare"
+  unique_id: kottbo_mqtt_energy_basement_fan
+  default_entity_id: sensor.kottbo_mqtt_energy_basement_fan
+  state_topic: "kottbo/energy/basement_fan"
+  unit_of_measurement: "Wh"
+  device_class: energy
+  state_class: measurement
+  value_template: "{{ value }}"
