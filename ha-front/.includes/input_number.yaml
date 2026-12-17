@@ -2,6 +2,6 @@
   kottbo_temp_override:
     name: Kottbo Temp Override
     min: 0
-    max: 4
+    max: 5
     step: 1
     mode: slider
