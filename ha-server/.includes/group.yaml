@@ -25,7 +25,8 @@ outdoor_mood_lights:
   icon: mdi:lightbulb-group
   entities:
     - switch.mt13 #Altan
-    - switch.mt14 #Köksutgång
+    - switch.mt93 #Köksutgång-Hörnlampa
+    - switch.mt14 #Köksutgång-Pergola & utekök
     - switch.mt20 #LED Garage
     - switch.mt21 #LED Boden
     - switch.mt22 #LED Lekstuga
